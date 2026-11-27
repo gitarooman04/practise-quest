@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Practice Quest</title>
+<title>Practise Quest</title>
+<meta name="apple-mobile-web-app-title" content="Practise Quest">
+<meta name="application-name" content="Practise Quest">
 <meta name="theme-color" content="#E8F3FF">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -187,6 +189,7 @@ nav .in{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:54
 /* hero */
 .hud-id{display:flex;gap:10px;align-items:center;min-width:0}
 canvas.av{image-rendering:pixelated;display:block;flex:none}
+.hud-av-btn{border:0;background:none;padding:0;margin:0;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}.hud-av-btn:active{transform:translateY(1px)}
 #hudAv{width:40px;height:48px;margin:2px;box-shadow:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line)}
 .hero-stage{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 #bigAv{width:160px;height:192px;margin:3px;box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line)}
@@ -222,6 +225,7 @@ img{max-width:100%}
 #hudAv{width:36px;height:48px}
 .tile{position:relative;padding-top:20px}
 .tile canvas{width:72px;height:96px}
+.tile.excl .rar{background:linear-gradient(90deg,#E06AB0,#7C5CE0,#3B82F6)}
 .tile .rar{position:absolute;top:0;left:0;right:0;font-family:var(--pixel);font-size:.4rem;padding:4px 0;color:#fff;background:var(--rar,#7A8A99);text-align:center}
 .tile.worn{background:color-mix(in srgb,var(--grass) 24%,var(--surface))}
 .picker{width:40px;height:40px;border:0;padding:0;margin:3px;background:none;cursor:pointer}
@@ -259,7 +263,7 @@ input[type=file]{font:inherit;font-size:.9rem;max-width:100%}
 <div class="app">
   <header>
     <div class="hud-top">
-      <div class="hud-id"><canvas id="hudAv" class="av" aria-hidden="true"></canvas><div><h1>PRACTICE QUEST</h1><div class="date" id="todayLabel">&nbsp;</div></div></div>
+      <div class="hud-id"><button type="button" id="hudAvBtn" class="hud-av-btn" aria-label="Open your character (Hero)"><canvas id="hudAv" class="av" aria-hidden="true"></canvas></button><div><h1>PRACTISE QUEST</h1><div class="date" id="todayLabel">&nbsp;</div></div></div>
       <div class="counters">
         <span class="counter" title="Weekday streak"><span data-sprite="flame" data-s="3"></span><span id="hudStreak">0</span></span>
         <span class="counter" title="Coins to spend"><span data-sprite="coin" data-s="3"></span><span id="hudCoins">0</span></span>
@@ -397,7 +401,7 @@ input[type=file]{font:inherit;font-size:.9rem;max-width:100%}
 
 <div id="gate" hidden>
   <div class="px card">
-    <h1>PRACTICE QUEST</h1>
+    <h1>PRACTISE QUEST</h1>
     <p id="gateMsg">Sign in to log your practice and see your crew.</p>
     <button class="btn blue" type="button" id="signBtn">SIGN IN WITH GOOGLE</button>
     <p class="muted small" id="signErr"></p>
@@ -514,7 +518,9 @@ const SHOP={
   {id:"baton",n:"Baton",price:400,p:[{x:19,y:18,r:["....W","...W.","..W..",".W...","n....","n...."]}]},
   {id:"violin",n:"Violin",price:700,p:[{x:19,y:12,r:["..K.","..K.","..K.","..K.",".NN.","NNNN","NnnN","NNNN",".NN.","NNNN","NnnN","NNNN"]}]},
   {id:"guitar",n:"Guitar",price:900,c:"#E5484D",p:[{x:19,y:11,r:["..K..","..K..","..K..","..K..","..K..",".TTT.","TTTTT","TTKTT","TTTTT",".TTT.","TTTTT","TTTTT",".TTT."]}]},
-  {id:"trumpet",n:"Golden trumpet",price:1500,p:[{x:19,y:19,r:["...YY","YYYYY","YYYYY","...YY",".Y..."]}]}
+  {id:"trumpet",n:"Golden trumpet",price:1500,p:[{x:19,y:19,r:["...YY","YYYYY","YYYYY","...YY",".Y..."]}]},
+  {id:"eguitar",n:"Signature electric guitar",excl:true,price:0,c:"#3B82F6",p:[{x:18,y:10,r:["...WWY","...WW.","..YWW.","...n..","...n..","...n..","...n..","T..n.T","TT.n.T","TTTnTT","TTWDWT","TTWWWT",".TWDWT",".TTTTT","TTTTYT","TTTTTT",".TTTT."]}]},
+  {id:"sax",n:"Signature saxophone",excl:true,price:0,c:"#E3B23C",p:[{x:18,y:12,r:["K.....",".K....",".TT...",".TT...",".TW.TT",".TT.tT",".TW..T",".TT..T",".TW..T",".TT..T",".TT.TT","..TTTT","...TT."]}]}
  ],
  back:[
   {id:"backguitar",n:"Guitar on back",price:500,c:"#8B5A2B",p:[{x:2,y:13,r:["..K..","..K..","..K..","..K..",".TTT.","TTTTT","TTKTT","TTTTT",".TTT.","TTTTT","TTTTT",".TTT."]}]},
@@ -622,7 +628,7 @@ function focusFor(d){
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
-const APP_VERSION="2026-11-24.1";
+const APP_VERSION="2026-11-27.2";
 // Update check: compare this page's version with the one on GitHub Pages.
 async function checkUpdate(){
   if(location.protocol==="file:")return;
@@ -688,7 +694,12 @@ let currentKey=keyOf(new Date()),minutes=15,canons=[],canonOffset=0,wardCat="loo
 const totalXP=()=>Object.values(sessions).reduce((a,e)=>a+xpOf(e),0);
 const spent=()=>me.owned.reduce((a,id)=>a+((findItem(id)||{}).price||0),0);
 const coins=()=>totalXP()-spent();
-const owns=it=>!it||!it.price||me.owned.includes(it.id);
+// Exclusive items belong to one crew member each. Who gets what is set in the
+// Firebase rules (the "perks" list), so no emails live in this public file.
+// Demo mode shows them all so you can preview them.
+const EXCL=Object.values(SHOP).flat().filter(i=>i.excl).map(i=>i.id);
+let perks=new Set(EXCL);
+const owns=it=>!it||(it.excl?perks.has(it.id):(!it.price||me.owned.includes(it.id)));
 
 /* ---------- data layer: demo (this device) or Firebase ---------- */
 const CFG=window.PQ_CONFIG||{};
@@ -742,6 +753,8 @@ function startCloud(u){
   F.onSnapshot(F.collection(db,"users",u.uid,"notes"),s=>{const n={};s.forEach(d=>{n[d.id]=(d.data()||{}).note||"";});notes=n;renderLog();if(document.activeElement!==$("noteTxt"))loadForm();},()=>{});
   const subs=new Map();
   F.onSnapshot(F.query(F.collection(db,"canons"),F.orderBy("order")),s=>{privCanons=s.docs.map(d=>Object.assign({},d.data(),{pid:d.id}));mergeCanons();},()=>{});
+  perks=new Set();
+  EXCL.forEach(id=>F.getDoc(F.doc(db,"perks",id)).then(()=>{perks.add(id);renderHero();}).catch(()=>{}));
   F.getDoc(F.doc(db,"ownerCheck","me")).then(()=>{isOwner=true;$("canonAdmin").hidden=false;renderCanons();}).catch(()=>{});
   F.onSnapshot(F.collection(db,"users"),s=>{
     s.forEach(d=>{const v=d.data();let m=crew.get(d.id);if(!m){m={uid:d.id,sessions:d.id===u.uid?sessions:{}};crew.set(d.id,m);}
@@ -908,7 +921,8 @@ function renderHero(){
 }
 function tileEl(name,preview,status,cls,price){
   const b=document.createElement("button");b.type="button";b.className="tile "+(cls||"");
-  if(price!==undefined){const [rn,rc]=rarity(price);b.style.setProperty("--rar",rc);const r=document.createElement("span");r.className="rar";r.textContent=rn;b.append(r);}
+  if(price==="excl"){b.classList.add("excl");const r=document.createElement("span");r.className="rar";r.textContent="EXCLUSIVE";b.append(r);}
+  else if(price!==undefined){const [rn,rc]=rarity(price);b.style.setProperty("--rar",rc);const r=document.createElement("span");r.className="rar";r.textContent=rn;b.append(r);}
   const cv=document.createElement("canvas");cv.className="av";drawAvatar(cv,preview,3,me.cols);
   const n=document.createElement("b");n.textContent=name;const pr=document.createElement("span");pr.className="pr";
   if(typeof status==="number")pr.innerHTML=sprite("coin",2)+"<span>"+status+"</span>";else pr.textContent=status;
@@ -937,9 +951,9 @@ function renderWardrobe(){
   const slot=wardCat;const cur=findItem(L[slot]);
   if(cur&&recolourable(cur)&&owns(cur))box.append(swatchRow("COLOUR · "+cur.n.toUpperCase(),CLOTH_SW,me.cols[cur.id]||cur.c,c=>{me.cols[cur.id]=c;saveLook();},true));
   const grid=document.createElement("div");grid.className="shop";
-  SHOP[slot].forEach(it=>{const own=owns(it),worn=L[slot]===it.id;
+  [...SHOP[slot]].sort((x,y)=>(y.excl?1:0)-(x.excl?1:0)).forEach(it=>{if(it.excl&&!perks.has(it.id))return;const own=owns(it),worn=L[slot]===it.id;
     const status=worn?(OPTIONAL.includes(slot)?"WEARING · TAP TO REMOVE":"WEARING"):own?"TAP TO WEAR":pending===it.id?"TAP AGAIN TO BUY":it.price;
-    const t=tileEl(it.n,Object.assign({},L,{[slot]:it.id}),status,(worn?"worn ":"")+(pending===it.id?"pending ":"")+(!own&&coins()<it.price?"poor":""),it.price);
+    const t=tileEl(it.n,Object.assign({},L,{[slot]:it.id}),status,(worn?"worn ":"")+(pending===it.id?"pending ":"")+(!own&&coins()<it.price?"poor":""),it.excl?"excl":it.price);
     t.onclick=()=>{
       if(own){L[slot]=(worn&&OPTIONAL.includes(slot))?null:it.id;pending=null;saveLook();return;}
       const c=coins();if(c<it.price){toast("NEED "+(it.price-c)+" MORE COINS");return;}
@@ -1122,15 +1136,36 @@ function ignoreSilentSwitch(){
   try{if(!keepAlive){keepAlive=document.createElement("audio");keepAlive.src=silentWav();keepAlive.loop=true;keepAlive.setAttribute("playsinline","");keepAlive.setAttribute("x-webkit-airplay","deny");}
     const p=keepAlive.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
 }
+// iPhone note: when you switch apps, iOS interrupts the audio and an old
+// audio engine often can't be restarted. So the drone shuts its engine down
+// when the app is hidden and builds a fresh one on the next press of play.
+function makeCtx(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  if(ctx){try{ctx.close();}catch(e){}}
+  ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);voices=[];
+  ctx.onstatechange=()=>{if(dr.on&&ctx&&ctx.state!=="running"&&document.visibilityState==="visible"){try{ctx.resume();}catch(e){}}};
+  return true;
+}
+function dropCtx(){voices.forEach(v=>{try{v.o.stop();}catch(e){}});voices=[];if(ctx){try{ctx.close();}catch(e){}}ctx=null;master=null;}
+const settle=(p,ms)=>Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
 async function start(){
   ignoreSilentSwitch();
-  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast("NO AUDIO HERE");return;}ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
-  if(ctx.state==="suspended")await ctx.resume();
+  // Everything up to the first await runs inside the tap, which iOS needs.
+  if(!ctx||ctx.state==="closed"||ctx.state==="interrupted"){if(!makeCtx()){toast("NO AUDIO HERE");return;}}
+  let r=null;if(ctx.state!=="running"){try{r=ctx.resume();}catch(e){}}
+  dr.on=true;renderDrone();
+  if(ctx.state!=="running"){
+    await settle(r,350);
+    if(ctx.state!=="running"){makeCtx();await settle(ctx.resume(),600);}
+  }
+  if(!dr.on)return;
   buildVoices();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(volLevel(),ctx.currentTime,.12);
-  dr.on=true;renderDrone();try{if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen");}catch(e){}
+  if(ctx.state!=="running")toast("TAP PLAY AGAIN TO START THE SOUND");
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen");}catch(e){}
 }
-function stop(){if(!ctx)return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.1);
-  const old=voices;voices=[];setTimeout(()=>old.forEach(v=>{try{v.o.stop();}catch(e){}}),600);dr.on=false;renderDrone();try{keepAlive&&keepAlive.pause();}catch(e){}try{wake&&wake.release();}catch(e){}wake=null;}
+function stop(){dr.on=false;renderDrone();try{keepAlive&&keepAlive.pause();}catch(e){}try{wake&&wake.release();}catch(e){}wake=null;
+  if(!ctx)return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.1);
+  const old=voices;voices=[];setTimeout(()=>old.forEach(v=>{try{v.o.stop();}catch(e){}}),600);}
 function retune(){if(!ctx||!dr.on)return;voices.forEach(v=>v.o.frequency.setTargetAtTime(freq(v.semi),ctx.currentTime,.04));}
 function renderDrone(){
   const name=NOTE_NAMES[dr.note];$("playNote").textContent=name;$("playState").textContent=dr.on?"PLAYING":"PRESS START";
@@ -1150,8 +1185,12 @@ document.querySelectorAll("#refSeg button").forEach(b=>b.addEventListener("click
 $("fifth").addEventListener("change",e=>{dr.fifth=e.target.checked;saveDr();renderDrone();if(dr.on)buildVoices();});
 $("vol").addEventListener("input",e=>{dr.vol=+e.target.value;if(ctx&&dr.on)master.gain.setTargetAtTime(volLevel(),ctx.currentTime,.05);});
 $("vol").addEventListener("change",saveDr);
+$("hudAvBtn").addEventListener("click",()=>show("hero"));
 $("playBtn").addEventListener("click",()=>{dr.on?stop():start();});
-document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&dr.on){try{if(ctx&&ctx.state==="suspended")await ctx.resume();if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen");}catch(e){}}});
+function onHide(){if(dr.on)stop();try{keepAlive&&keepAlive.pause();}catch(e){}dropCtx();}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")onHide();});
+window.addEventListener("pagehide",onHide);
+window.addEventListener("pageshow",e=>{if(e.persisted){dropCtx();dr.on=false;renderDrone();}});
 renderDrone();
 
 
