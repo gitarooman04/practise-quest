@@ -519,6 +519,9 @@ const SHOP={
   {id:"violin",n:"Violin",price:700,p:[{x:19,y:12,r:["..K.","..K.","..K.","..K.",".NN.","NNNN","NnnN","NNNN",".NN.","NNNN","NnnN","NNNN"]}]},
   {id:"guitar",n:"Guitar",price:900,c:"#E5484D",p:[{x:19,y:11,r:["..K..","..K..","..K..","..K..","..K..",".TTT.","TTTTT","TTKTT","TTTTT",".TTT.","TTTTT","TTTTT",".TTT."]}]},
   {id:"trumpet",n:"Golden trumpet",price:1500,p:[{x:19,y:19,r:["...YY","YYYYY","YYYYY","...YY",".Y..."]}]},
+  {id:"plasma",n:"Plasma blade",price:450,c:"#2FD8FF",p:[{x:20,y:5,r:[".T.","TaT","TaT","TaT","TaT","TaT","TaT","TaT","TaT","TaT","TaT","TaT","TaT","DDD",".K.",".K.",".D."]}]},
+  {id:"blast",n:"Power blast",price:850,c:"#3B82F6",p:[{x:16,y:13,r:["T.....T.","..T..T..","..TTTT..",".TTaaTT.","TTaaaaTT",".TaaaaT.",".TTaaTT.","..TTTT..","..T..T..","T......T"]}]},
+  {id:"orbs",n:"Orbs of the Seven Notes",price:2000,p:[{x:1,y:11,r:["RR","RR"]},{x:1,y:5,r:["OO","OO"]},{x:5,y:0,r:["YY","YY"]},{x:11,y:0,r:["gg","gg"]},{x:17,y:0,r:["bb","bb"]},{x:21,y:5,r:["VV","VV"]},{x:21,y:11,r:["PP","PP"]}]},
   {id:"eguitar",n:"Signature electric guitar",excl:true,price:0,c:"#3B82F6",p:[{x:18,y:10,r:["...WWY","...WW.","..YWW.","...n..","...n..","...n..","...n..","T..n.T","TT.n.T","TTTnTT","TTWDWT","TTWWWT",".TWDWT",".TTTTT","TTTTYT","TTTTTT",".TTTT."]}]},
   {id:"sax",n:"Signature saxophone",excl:true,price:0,c:"#E3B23C",p:[{x:18,y:12,r:["K.....",".K....",".TT...",".TT...",".TW.TT",".TT.tT",".TW..T",".TT..T",".TW..T",".TT..T",".TT.TT","..TTTT","...TT."]}]}
  ],
@@ -530,7 +533,10 @@ const SHOP={
  pet:[
   {id:"bird",n:"Songbird",price:700,c:"#F5B700",p:[{x:1,y:20,r:[".TT.","TTEO",".TTT","..T."]}]},
   {id:"cat",n:"Cat",price:1000,c:"#E07A3A",p:[{x:0,y:24,r:["T..T..","TTTT..","TETE..","TTTT.T","TTTTTT","T.T.T."]}]},
-  {id:"dragon",n:"Baby dragon",price:2500,c:"#2FA84F",p:[{x:0,y:22,r:["..T...","..TT.T",".TTTT.","TETTTT","TTTTTT","T.T.T."]}]}
+  {id:"max",n:"Max the ginger cat",price:400,c:"#E8873A",p:[{x:0,y:21,r:["T...T..","TT.TT..","TTTTT..","TETET..","TWPWT..",".TTT..T","TtTtT.T","TTTTTTT","T.T.T.."]}]},
+  {id:"dobby",n:"Dobby the whippet",price:400,c:"#9AA3AE",p:[{x:0,y:21,r:[".t......","TTT.....","KTET....","..TT....","..TTTTT.","..WTTTTT","..WT.TT.","..T..T..","..T...T.","..T...T."]}]},
+  {id:"dragon",n:"Baby dragon",price:2500,c:"#2FA84F",p:[{x:0,y:22,r:["..T...","..TT.T",".TTTT.","TETTTT","TTTTTT","T.T.T."]}]},
+  {id:"serpent",n:"Thunder serpent",price:3000,c:"#7C5CE0",p:[{x:0,y:11,r:["..TT....","TTYT....","..TTTa..","..TT....","Y.TT....","..TT....",".TT.....","YTT.....",".TT.....","..TT....","Y.TT....","..TT....",".TT.....","YTT.....",".TT.....",".TTT....","..TTTTTTTTTTTTTTTT..TTTY","...Y...Y...Y....TTTT..T."]}]}
  ],
  bg:[
   {id:"sky",n:"Sunny day",price:0},{id:"staff",n:"Staff paper",price:150},{id:"classroom",n:"Music room",price:200},{id:"night",n:"Night sky",price:250},
@@ -628,7 +634,7 @@ function focusFor(d){
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
-const APP_VERSION="2026-11-27.2";
+const APP_VERSION="2026-11-28.1";
 // Update check: compare this page's version with the one on GitHub Pages.
 async function checkUpdate(){
   if(location.protocol==="file:")return;
